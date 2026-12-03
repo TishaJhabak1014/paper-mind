@@ -3,12 +3,14 @@ import { IconButton, Paper } from '@mui/material';
 import { BsArrowLeftCircle, BsArrowRightCircle } from 'react-icons/bs'; // Importing arrow icons for navigation
 import '../styles/components/FeatureCarousel.css';
 
+const getCardsPerPage = () => window.innerWidth <= 600 ? 1 : window.innerWidth <= 900 ? 2 : 3;
+
 function FeatureCarousel({ featureData }) {
     const [slideIndex, setSlideIndex] = useState(0);
-    const [cardsPerPage, setCardsPerPage] = useState(() => window.matchMedia('(max-width: 600px)').matches ? 1 : window.matchMedia('(max-width: 900px)').matches ? 2 : 3);
+    const [cardsPerPage, setCardsPerPage] = useState(getCardsPerPage);
 
     useEffect(() => {
-        const updateCardsPerPage = () => setCardsPerPage(window.matchMedia('(max-width: 600px)').matches ? 1 : window.matchMedia('(max-width: 900px)').matches ? 2 : 3);
+        const updateCardsPerPage = () => setCardsPerPage(getCardsPerPage());
         window.addEventListener('resize', updateCardsPerPage);
         return () => window.removeEventListener('resize', updateCardsPerPage);
     }, []);
