@@ -6,16 +6,17 @@
 .search-container {
     padding:1rem;
     display: flex;
-    align-items:flex-start;
+    align-items:stretch;
     justify-content: space-between;
     width:100%;
+    min-width: 0;
     margin: auto;
     background-color:transparent;
 }
 
 .search-input {
     flex:1;
-    min-width:400px;
+    min-width:0;
 
 }
 
@@ -63,13 +64,16 @@
 }
 
 .toggle-container{
-    height: 50vh;
-    width:60%;
+    min-height: 0;
+    height: auto;
+    width: min(100%, 760px);
+    padding: 0 1rem 2rem;
 }
 
 .search-container-wrapper {
     width: 100%;
     margin: 0 auto; /* Center the container */
+    min-width: 0;
     
 }
 
@@ -88,7 +92,8 @@
 
     .search-container {
         flex-direction: column; /* Stack the search input and buttons */
-        align-items: stretch; /* Stretch to full width */
+        align-items: stretch;
+        padding: 0;
     }
 
     .options-fieldset {
@@ -98,5 +103,20 @@
     .search-input {
         width: 100%; /* Full width on smaller screens */
         min-width: auto; /* Remove min-width constraint */
+    }
+
+    .toggle-container {
+        width: 100%;
+        padding: 0 1rem 1.5rem;
+    }
+
+    .citation-opinion-toggle {
+        justify-content: center;
+        margin: 0 0 0.75rem;
+    }
+
+    .search-content > .MuiTypography-root {
+        font-size: clamp(1.25rem, 6vw, 2rem);
+        padding: 0 1rem;
     }
 }

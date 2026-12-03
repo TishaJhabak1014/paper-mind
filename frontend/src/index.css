@@ -7,6 +7,73 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+.MuiContainer-root {
+  min-width: 0;
+}
+
+.papermind-toolbar {
+  min-height: 56px;
+}
+
+.citation-graph-canvas,
+.opinion-graph-canvas {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .MuiContainer-root.MuiContainer-maxWidthXl {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .MuiDialog-paper,
+  .MuiModal-root .MuiBox-root {
+    max-width: calc(100vw - 24px);
+  }
+
+  .MuiTypography-root {
+    overflow-wrap: anywhere;
+  }
+
+  .papermind-toolbar {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .citation-graph-canvas {
+    height: clamp(340px, 65vh, 520px) !important;
+  }
+
+  .opinion-graph-canvas {
+    height: clamp(320px, 58vh, 440px) !important;
+  }
+}
+
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;

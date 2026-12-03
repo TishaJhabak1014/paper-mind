@@ -1,25 +1,29 @@
 /* Main container for image and text */
+.background {
+    position: relative;
+}
+
 .home-container {
     display: flex; /* Flexbox for side-by-side layout */
     flex-direction: column; /* Column layout for text stacking */
     align-items: flex-end; /* Center the content */
     justify-content: center; /* Center content vertically */
-    height: 45vh; /* Adjust the height to your needs */
+    min-height: clamp(320px, 45vh, 560px);
+    height: auto;
     position: relative; /* Ensure content overlays the background */
     color: white; /* Ensure text is visible over the image */
-    padding-right: 5%;
-    padding-left:1%;
+    padding: 5rem 5% 2rem 1%;
     
 }
 
 /* Make the card responsive */
 .explain-txt-box {
     margin: 0; /* Center the card */
-    width: 60%; /* Ensure card width stays within bounds */
+    width: min(60%, 600px);
     max-width: 600px; /* Set a maximum width */
     font-family: 'monospace';
     box-sizing: border-box;
-    padding:2rem;
+    padding: clamp(1rem, 3vw, 2rem);
 
 }
 
@@ -52,6 +56,11 @@
     z-index: 10;
 }
 
+.search-provider-container {
+    width: 100%;
+    min-width: 0;
+}
+
 /* Responsive adjustments for screen sizes */
 @media (max-width: 768px) {
     /* Adjust layout when screen is smaller */
@@ -59,13 +68,15 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 1rem;  /* Add padding to avoid overlap */
+        min-height: 360px;
+        padding: 5rem 1rem 1.5rem;
     }
 
     /* Ensure the text box does not overlap the top text */
     .explain-txt-box {
-        width: 90vw;  /* Allow the card to take up most of the width */
-        margin-top: 2rem;  /* Add top margin to separate from top-left-text */
+        width: 100%;
+        max-width: 600px;
+        margin-top: 0;
         text-align: center;  /* Center the text */
     }
 
@@ -80,13 +91,15 @@
 @media (max-width: 480px) {
     .home-container {
         flex-direction: column;
-        padding: 1rem;
+        min-height: 340px;
+        padding: 4.5rem 1rem 1rem;
         align-items: center;
     }
 
     .explain-txt-box {
-        width: 100%;  /* Ensure the card takes full width */
-        margin-top: 3rem;  /* Add margin to push it away from the top */
+        width: 100%;
+        padding: 1rem;
+        margin-top: 0;
     }
 
     .top-left-text {

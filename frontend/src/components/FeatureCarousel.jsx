@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Paper, Button } from '@mui/material';
+import { Paper } from '@mui/material';
 import { BsArrowLeftCircle, BsArrowRightCircle } from 'react-icons/bs'; // Importing arrow icons for navigation
+import '../styles/components/FeatureCarousel.css';
 
 function FeatureCarousel({ featureData }) {
     const [slideIndex, setSlideIndex] = useState(0);
@@ -38,19 +39,14 @@ function FeatureCarousel({ featureData }) {
             {/* Left Arrow */}
             <BsArrowLeftCircle
                 onClick={prevSlide}
-                style={{
-                    fontSize: '40px',
-                    cursor: 'pointer',
-                    position: 'relative',
-                    left: '-50px', // Move the arrow further outside the carousel
-                    zIndex: 10,
-                }}
+                className="feature-carousel-arrow"
+                aria-label="Previous features"
             />
 
             {/* Carousel Items */}
-            <div className="carousel-container" style={{ display: 'flex', gap: '10px', justifyContent: 'center', width: '80%' }}>
+            <div className="carousel-container">
                 {visibleItems.map((item, i) => (
-                    <Paper key={i} style={{ padding: '20px', margin: '10px', width: '200px', boxShadow: '0px 2px 10px rgba(0,0,0,0.1)'}}>
+                    <Paper key={i} className="feature-carousel-card" elevation={2}>
                         <h2 >{item.title}</h2>
                         <p >{item.description}</p>
                         
@@ -61,13 +57,8 @@ function FeatureCarousel({ featureData }) {
             {/* Right Arrow */}
             <BsArrowRightCircle
                 onClick={nextSlide}
-                style={{
-                    fontSize: '40px',
-                    cursor: 'pointer',
-                    position: 'relative',
-                    right: '-50px', // Move the arrow further outside the carousel
-                    zIndex: 10,
-                }}
+                className="feature-carousel-arrow"
+                aria-label="Next features"
             />
         </div>
     );

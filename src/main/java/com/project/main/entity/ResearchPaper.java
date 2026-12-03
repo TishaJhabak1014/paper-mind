@@ -15,21 +15,19 @@ public class ResearchPaper {
     @Column(nullable = false)
     private String semanticPaperId;
 
-    @Column(nullable = true)
+    @Column(nullable = true, columnDefinition = "TEXT")
     private String title;
 
     @Column(nullable = true)
     private LocalDateTime publishedDate;
 
-    @Lob
-    @Column()
+    @Column(columnDefinition = "TEXT")
     private String abstractText; // 'abstract' is a keyword, so use 'abstractText'
 
-    @Lob
-    @Column()
+    @Column(columnDefinition = "TEXT")
     private String methodologySummary;
 
-    @Column(nullable = true)
+    @Column(nullable = true, columnDefinition = "TEXT")
     private String sourceLink;
 
     @Column(nullable = true)

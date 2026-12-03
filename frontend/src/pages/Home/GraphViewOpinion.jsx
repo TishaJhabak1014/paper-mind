@@ -289,6 +289,7 @@ function GraphViewOpinion() {
             {opinionStatus === 'unavailable' && <GraphProgressNotice message="No papers were grouped on the first pass. All papers remain available; retry classification if relevant evidence was missed." warning actionLabel="Retry classification" onAction={retryOpinions} />}
             <div
               ref={networkRef}
+              className="opinion-graph-canvas"
               style={{
                 width: '100%',
                 height: '500px',

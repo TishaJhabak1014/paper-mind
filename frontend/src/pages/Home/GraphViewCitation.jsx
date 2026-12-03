@@ -364,7 +364,7 @@ function GraphViewCitation() {
             )}
           </Grid>
           <Grid item xs={12} md={6}>
-            <div ref={visJsRef} style={{ width: '100%', minWidth: 0, height: '600px', border: '1px solid lightgray', overflow: 'hidden' }}></div>
+            <div ref={visJsRef} className="citation-graph-canvas" style={{ width: '100%', minWidth: 0, height: '600px', border: '1px solid lightgray', overflow: 'hidden' }}></div>
             <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
               All search results are shown. Citation links are sampled for the top five results, with up to five citing papers each. Larger, darker nodes have more citations; arrows point from citing papers to the papers they cite.
             </Typography>

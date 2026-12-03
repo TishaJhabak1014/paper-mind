@@ -34,7 +34,7 @@ function Home() {
                     backgroundPosition: 'center',
                     backgroundRepeat: 'repeat',      
                 }}>
-                    <Card className="explain-txt-box" sx={{ width:'100%',backgroundColor:'black', color:'white'}}>
+                    <Card className="explain-txt-box" sx={{ backgroundColor:'black', color:'white'}}>
                         <CardContent>
                         <Box className="explain-txt" sx={{ textAlign: 'right', padding: '10px 0'}}>
                             <Typography variant="h6" sx={{ fontFamily: 'monospace' }}>

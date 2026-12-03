@@ -36,7 +36,7 @@ const TopNavigation = ({ currentView, onViewChange, papers, viewtype, supporting
 
     return (
         <AppBar position="static" style={{ backgroundColor: '#302C29' }}>
-            <Toolbar>
+            <Toolbar className="papermind-toolbar">
                 {/* Home icon linking to the homepage */}
                 <IconButton component={Link} to="/" color="inherit">
                     <HomeIcon />
