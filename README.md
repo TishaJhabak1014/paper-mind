@@ -159,6 +159,10 @@ Prerequisites: Docker Desktop with Compose, and a Google AI Studio key if you wa
 
 Compose starts PostgreSQL, the Spring API, and the frontend. The Compose profile uses Hibernate `update` for a disposable local database. Production defaults to `validate`; deploy against an initialized database and use schema migrations for production changes.
 
+PaperMind supports guest searches. Signing in with an email and password or Google adds a private, per-account search history; it does not gate search or paper features. Set `VITE_GOOGLE_CLIENT_ID` in the repository-root `.env` to enable Google account sign-in (the same client is used by Google Drive export). Account sessions use random, revocable cookies; only their hashes are stored in PostgreSQL.
+
+The Compose schema updater creates the account, session, and saved-search tables automatically. For an existing database with `DDL_AUTO=validate`, apply `src/main/resources/db/manual/2026-12-03-account-search-history.sql` before deploying the new backend. Search results are saved only when a signed-in user finishes a search; saved history is private to that account and can be removed from the sidebar.
+
 To run the frontend outside Docker, copy `frontend/.env.example` to `frontend/.env`, fill in the Google Drive values if needed, then run `npm ci` and `npm start` in `frontend/`. Vite serves at `http://localhost:5173` by default; add that exact origin to `CORS_ALLOWED_ORIGINS` in the root `.env` (keep `http://localhost:3000` too if you also use the Compose frontend). Add `http://localhost:5173` to the Google OAuth authorized JavaScript origins and the API key's website referrers when testing Google Drive locally. Run the backend with `./gradlew bootRun` after setting the database and Gemini environment variables in your shell.
 
 ## API credentials

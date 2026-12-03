@@ -36,8 +36,8 @@ function Home() {
                 }}>
                     <Card className="explain-txt-box" sx={{ backgroundColor:'black', color:'white'}}>
                         <CardContent>
-                        <Box className="explain-txt" sx={{ textAlign: 'right', padding: '10px 0'}}>
-                            <Typography variant="h6" sx={{ fontFamily: 'monospace' }}>
+                        <Box className="explain-txt" sx={{ textAlign: 'left', padding: '10px 0'}}>
+                            <Typography variant="h6" sx={{ fontFamily: 'inherit', lineHeight: 1.6 }}>
                             Use our AI Assisted Research Assistant to be more productive in your research project. Our assistant is easy to use. Just ask our assistant any topic and it will provide visualisations, summarisations and much more.
                         </Typography>
                         </Box>
@@ -48,7 +48,6 @@ function Home() {
 
         {/* Carousel */}
         <FeatureCarousel featureData={featureData} /> 
-        <br></br>
         <div className="search-provider-container">
             <SearchProvider>
                     <div>

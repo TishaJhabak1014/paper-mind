@@ -7,13 +7,14 @@ import CitationOpinionToggle from '../components/CitationOpinionToggle';
 import { api } from '../api';
 import { useSearch } from '../context/SearchContext';
 import { useNavigate } from 'react-router-dom';
+import { useAccount } from '../context/AccountContext';
 
 export default function SearchComponent() {
     const { searchData, updateSearchData } = useSearch();
+    const { account, saveSearch } = useAccount();
     const [searchQuery, setSearchQuery] = useState('');
     const [category, setCategory] = useState('ALL');
     const navigate = useNavigate();
-    const [graphPapers, setGraphPapers] = useState([]);
     const [loading, setLoading] = useState(false);
 
     const handleSearch = async () => {
@@ -36,7 +37,15 @@ export default function SearchComponent() {
             const supporting = response.data.supporting || {};
             const opposing = response.data.opposing || {};
             const citations = response.data.Citations || {};
-            setGraphPapers(top20papers);
+            if (account) {
+                void saveSearch({
+                    prompt,
+                    graphViewType: requestData.graphViewType,
+                    selectedFilter: category,
+                    graphId: response.data.graphId == null ? null : String(response.data.graphId),
+                    result: response.data,
+                });
+            }
 
             if (requestData.graphViewType === 'CITATION') {
                 navigate('/papers-graphview', { state: { papers: response.data, graphPapers: top20papers, loading: false, graphViewType: requestData.graphViewType, graphId: response.data.graphId, prompt, supporting, opposing, citations, selectedFilter: category } });
@@ -73,7 +82,6 @@ export default function SearchComponent() {
                 <Typography variant="h4" component="h5" className="search-type" >
                     Hi there, what would you like to know?
                 </Typography>
-                <br></br>
                 <div className="toggle-container">
                     <div className="citation-opinion-toggle">
                         <CitationOpinionToggle />
